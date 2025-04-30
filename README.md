@@ -72,3 +72,46 @@ AWSのサーバレス構成を使ってコストを抑えつつ運用します�
 ![alt text](docs/c4_container.drawio.svg)
 
 ## 💻 データベース設計
+
+### Restaurantsテーブル
+
+Primary Key:
+- Partition Key: restaurantId (String)
+
+Attributes:
+- restaurantId: String - レストラン固有ID
+- name: String - 店名
+- genre: String - ジャンル (例: "cafe", "ramen")
+- area: String - エリア (例: "Nagoya", "Shibuya")
+- address: String - 住所
+- latitude: Number - 緯度
+- longitude: Number - 経度
+- phoneNumber: String - 電話番号 (ハイフン無し)
+- operatingHours: String - 営業時間 (例: "09:00-18:00")
+- holidays: List<String> - 定休日一覧 (例: ["Monday", "Wednesday"]、不定休の場合は空リスト)
+- rating: Number - 平均評価
+- source: String - 取得元 (例: "Tabelog", "Google")
+- imageUrl: String - 画像URL
+- updatedAt: String - 最終更新日時 (ISO8601)
+
+Global Secondary Indexes:
+- GenreIndex (ジャンルごとの高評価順クエリ用)
+    - PK: genre  
+    - SK: rating  
+
+- AreaIndex (エリアごとの高評価順クエリ用)
+    - PK: area  
+    - SK: rating  
+
+### Reviewsテーブル
+
+Primary Key:
+- Partition Key: restaurantId (String)
+- Sort Key: createdAt#userId (String) (例: “2025-04-29T12:34:56Z#user-123”)
+
+Attributes:
+- restaurantId: String - レストラン固有ID
+- userId: String - ユーザ固有ID
+- text: String - レビュー本文
+- rating: Number - 個別評価
+- createdAt: String - 投稿日時 (ISO8601)
