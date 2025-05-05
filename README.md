@@ -93,6 +93,9 @@ Attributes:
 - source: String - 取得元 (例: "Tabelog", "Google")
 - imageUrl: String - 画像URL
 - updatedAt: String - 最終更新日時 (ISO8601)
+- summary
+    - famousMenu: String - 人気メニュー
+    - reviewSummary: String - レビュー要約
 
 Global Secondary Indexes:
 - GenreIndex (ジャンルごとの高評価順クエリ用)
