@@ -14,6 +14,10 @@ dependencies = [
 [tool.poetry]
 packages = [{include = "scraper", from = "src"}]
 
+# To depend on a library located in a local directory or file
+# ref: https://python-poetry.org/docs/dependency-specification/#path-dependencies
+[tool.poetry.dependencies]
+common = { path = "../common", develop = true }
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
