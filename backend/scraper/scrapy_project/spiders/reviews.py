@@ -3,7 +3,7 @@ from urllib.parse import urlparse, urlunparse
 from scrapy.spiders import CrawlSpider, Rule
 from scrapy.linkextractors import LinkExtractor
 
-from scrapy_project.items import RestaurantItem, ReviewItem
+from scrapy_project.items import ReviewItem
 
 
 def remove_query_params(links):
