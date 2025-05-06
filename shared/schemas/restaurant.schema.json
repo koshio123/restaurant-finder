@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "restaurant.schema.json",
+  "title": "Restaurant",
+  "description": "An item representing a restaurant.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "description": "Unique identifier (URL)" },
+    "name": { "type": "string" },
+    "genre": { "type": "array", "items": { "type": "string" }, "minItems": 1},
+    "address": { "type": "string" },
+    "latitude": { "type": "number" },
+    "longitude": { "type": "number" },
+    "phone": { "type": "string" },
+    "rating": { "type": "number" },
+    "rating_count": { "type": "integer" }
+  },
+  "required": ["id", "name"]
+}
