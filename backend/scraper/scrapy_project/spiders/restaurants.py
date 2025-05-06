@@ -2,7 +2,7 @@ import json
 from scrapy.spiders import CrawlSpider, Rule
 from scrapy.linkextractors import LinkExtractor
 
-from scrapy_project.items import Restaurant
+from scrapy_project.items import RestaurantItem
 
 class RestaurantsSpider(CrawlSpider):
     """
@@ -34,7 +34,7 @@ class RestaurantsSpider(CrawlSpider):
         json_ld = response.css('script[type="application/ld+json"]::text').get()
         data = json.loads(json_ld)
 
-        item = Restaurant(
+        item = RestaurantItem(
             id=data['@id'],
             name=data['name'],
             genre=data['servesCuisine'],

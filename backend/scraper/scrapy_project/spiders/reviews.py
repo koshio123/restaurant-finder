@@ -3,7 +3,7 @@ from urllib.parse import urlparse, urlunparse
 from scrapy.spiders import CrawlSpider, Rule
 from scrapy.linkextractors import LinkExtractor
 
-from scrapy_project.items import Restaurant, Review
+from scrapy_project.items import RestaurantItem, ReviewItem
 
 
 def remove_query_params(links):
@@ -53,7 +53,7 @@ class ReviewsSpider(CrawlSpider):
         rating = response.css('.rvw-item__ratings-item b::text').get()
         date = response.css('.rvw-item__single-date span::text').get()
 
-        item = Review(
+        item = ReviewItem(
             id=response.url,
             restaurant_id=id,
             rating=rating,

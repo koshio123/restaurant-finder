@@ -12,7 +12,7 @@ class ScrapyProjectItem(scrapy.Item):
     pass
 
 
-class Restaurant(scrapy.Item):
+class RestaurantItem(scrapy.Item):
     """
     An item representing a restaurant.
     """
@@ -31,7 +31,7 @@ class Restaurant(scrapy.Item):
     rating_count = scrapy.Field()
 
 
-class Review(scrapy.Item):
+class ReviewItem(scrapy.Item):
     """
     An item representing a review of a restaurant.
     """
