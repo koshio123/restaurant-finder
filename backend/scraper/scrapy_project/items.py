@@ -14,13 +14,31 @@ class ScrapyProjectItem(scrapy.Item):
 
 class Restaurant(scrapy.Item):
     """
-    レストランの情報を表すItem
+    An item representing a restaurant.
     """
-    url = scrapy.Field()
+    # Basic information
+    id = scrapy.Field()  # Equals to URL
     name = scrapy.Field()
+    genre = scrapy.Field()
+    # Location information
     address = scrapy.Field()
     latitude = scrapy.Field()
     longitude = scrapy.Field()
+    # Contact information
     phone = scrapy.Field()
+    # Review information
     rating = scrapy.Field()
-    reviews = scrapy.Field()
+    rating_count = scrapy.Field()
+
+
+class Review(scrapy.Item):
+    """
+    An item representing a review of a restaurant.
+    """
+    # Basic information
+    id = scrapy.Field()  # Equals to URL
+    restaurant_id = scrapy.Field()
+    # Review information
+    rating = scrapy.Field()
+    review_text = scrapy.Field()
+    review_date = scrapy.Field()

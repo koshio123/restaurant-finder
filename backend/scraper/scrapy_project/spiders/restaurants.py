@@ -30,16 +30,19 @@ class RestaurantsSpider(CrawlSpider):
         """
         Parse restaurant details.
         """
+        # Tabelog provides restaurant information in JSON-LD format
         json_ld = response.css('script[type="application/ld+json"]::text').get()
         data = json.loads(json_ld)
 
         item = Restaurant(
-            url=response.url,
+            id=data['@id'],
             name=data['name'],
+            genre=data['servesCuisine'],
             address=data['address']['addressRegion'] + data['address']['addressLocality'] + data['address']['streetAddress'],
             latitude=data['geo']['latitude'],
             longitude=data['geo']['longitude'],
             phone=data['telephone'],
             rating=data['aggregateRating']['ratingValue'],
+            rating_count=data['aggregateRating']['ratingCount'],
         )
         yield item
